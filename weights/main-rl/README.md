@@ -1,10 +1,10 @@
 # Poids de l'agent RL principal
 
-Agent PPO de bout en bout (recherche + approche) : `handin/agent.py` = `handin/features.py` + `handin/policy_net.py`.
+Agent PPO de bout en bout (recherche + approche) : `drone/agents/rl_integral.py` = `drone/features.py` + `drone/policy_net.py`.
 Chaque fichier porte le **nom de la machine** qui l'a entraîné et contient le meilleur checkpoint évalué de cette machine.
 
 - **Meilleur agent : `venturi.pt`**
-- **Agent de `handin/policy.pt` : `rotule.pt`** (branche `arthur-work`)
+- **Agent de `drone/policy.pt` : `rotule.pt`** (branche `arthur-work`)
 
 Succès = le drone touche la boîte cible, sans collision avec le sol ou un autre objet au même moment.
 
@@ -79,8 +79,8 @@ Depuis `search-destroy/` :
 # tester un poids sans toucher au rendu
 FPV_WEIGHTS=$PWD/weights/main-rl/venturi.pt uv run python -m fpv_sim.scripts.evaluate --runs 3
 
-# en faire l'agent de handin/
-command cp -f weights/main-rl/venturi.pt handin/policy.pt
+# en faire l'agent de drone/
+command cp -f weights/main-rl/venturi.pt drone/policy.pt
 uv run fpv-check
 ```
 
@@ -88,7 +88,7 @@ uv run fpv-check
 `[agent] ... absent : hover` dans sa sortie.
 
 Ces `.pt` ne contiennent que l'acteur. Ils ne permettent pas un `--resume` : il faut pour cela le `model_<pas>.zip` du run.
-Ils supposent le `handin/features.py` actuel : le modifier peut invalider tous les poids.
+Ils supposent le `drone/features.py` actuel : le modifier peut invalider tous les poids.
 
 ## Limites
 

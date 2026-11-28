@@ -1,8 +1,8 @@
 """Live viewer of the explorer: onboard FPV view (left) and the voxel map seen from above (right).
 
-    uv run python -m handin.view_explorer --terrain village@v1 --seed 0
-    uv run python -m handin.view_explorer --terrain city@v12 --eval-run 0   # replays run 0 of `evaluate` on city@v12
-    uv run python -m handin.view_explorer --terrain field@v1 --agent net    # neural-net Agent + parallel explorer map
+    uv run python -m drone.tools.view_frontier --terrain village@v1 --seed 0
+    uv run python -m drone.tools.view_frontier --terrain city@v12 --eval-run 0   # replays run 0 of `evaluate` on city@v12
+    uv run python -m drone.tools.view_frontier --terrain field@v1 --agent net    # neural-net Agent + parallel explorer map
 
 Keys: SPACE pause, N next flight (new seed, or next eval run), F fast mode (no 30 FPS limit), ESC / close to quit.
 The true pose and box position are only drawn for debugging, never given to the agent.
@@ -17,9 +17,9 @@ import pygame
 from fpv_sim.envs.approach_aviary import ApproachAviary
 from fpv_sim.scripts.evaluate import mission_start, random_start
 from fpv_sim.utils.perception import Camera, draw_box
-from handin.agent import Agent
-from handin.explorer import FrontierExplorer
-from handin.run_explorer import map_rgb
+from drone.agent import Agent
+from drone.frontier import FrontierExplorer
+from drone.tools.run_frontier import map_rgb
 
 FPV_SIZE = (640, 360)
 MAP_PX = 600

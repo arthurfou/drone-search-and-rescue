@@ -23,7 +23,7 @@ from stable_baselines3.common.callbacks import BaseCallback, CallbackList
 from stable_baselines3.common.vec_env import SubprocVecEnv, VecMonitor
 from torch import nn
 
-from handin.policy_net import PI_HIDDEN
+from drone.policy_net import PI_HIDDEN
 from train import config as cfgmod
 from train.env_wrapper import FINAL_STAGE, make_env_fn
 from train.explore_env import make_explore_env_fn

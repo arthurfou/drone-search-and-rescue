@@ -4,7 +4,7 @@ Constat (évaluations de validation à 10M pas) : 65-80 % des crashs ont lieu à
 toujours contre un objet (maison, arbre, abri), jamais au sol. Le réseau ne « voit » un obstacle qu'au choc.
 Ici, à chaque step, si un objet du décor (hors boîte cible) est à moins de `reward.clearance_m` du drone :
     r -= reward.clearance * (1 - d / clearance_m)        d = distance au plus proche
-La policy ne reçoit toujours que la sortie de handin.features : la pénalité ne change que la reward.
+La policy ne reçoit toujours que la sortie de drone.features : la pénalité ne change que la reward.
 
 Réglages (section [reward], via --set) :
     clearance    = 0.1     pénalité max par step (au contact)

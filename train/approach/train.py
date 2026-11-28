@@ -23,7 +23,7 @@ from stable_baselines3.common.callbacks import BaseCallback, CallbackList
 from stable_baselines3.common.vec_env import SubprocVecEnv, VecMonitor
 from torch import nn
 
-from handin.policy_net import PI_HIDDEN
+from drone.policy_net import PI_HIDDEN
 from train.approach import config as cfgmod
 from train.approach.env import make_approach_env_fn
 from train.approach.sb3 import SB3ApproachExtractor, export_policy

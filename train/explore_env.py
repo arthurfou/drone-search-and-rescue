@@ -1,6 +1,6 @@
 """Environnement d'entraînement de l'explorateur : chercher la cible, sans la toucher.
 
-Mêmes features (handin.features), même départ que l'évaluation officielle. La reward de couverture
+Mêmes features (drone.features), même départ que l'évaluation officielle. La reward de couverture
 est calculée sur les cartes que la policy observe elle-même (canaux glob `sol_vu` et `sol_vu_loin`) :
 
     couverture d'une cellule de 12,5 m  c = max(seen_frac, alpha * (1 - exp(-far / far_k)))
@@ -17,7 +17,7 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
-from handin.features import COARSE_HALF, COARSE_RES, FINE_RES, SHAPES, Features
+from drone.features import COARSE_HALF, COARSE_RES, FINE_RES, SHAPES, Features
 from train.env_wrapper import ARENA, FINAL_STAGE, FPVTrainEnv
 
 CELL_M2 = COARSE_RES ** 2                        # 156,25 m² par cellule grossière

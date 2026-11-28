@@ -36,7 +36,7 @@ def main():
     terrains = (a.run / "holdout_terrains.txt").read_text().split()
     out = a.out or a.run / "holdout" / datetime.now().strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
-    os.environ["FPV_WEIGHTS"] = str(weights)          # lu par handin.agent dans chaque worker (spawn hérite de l'env)
+    os.environ["FPV_WEIGHTS"] = str(weights)          # lu par drone.agent dans chaque worker (spawn hérite de l'env)
     print(f"[holdout] {len(terrains)} positions x {a.runs} vols, poids {weights}", flush=True)
 
     jobs = [(t, a.runs, out, a.seed, a.timeout, 10**9) for t in terrains]     # depth_every énorme : logs légers

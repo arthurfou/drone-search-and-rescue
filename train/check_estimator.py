@@ -1,4 +1,4 @@
-"""Compare handin.estimator.StateEstimator à la vérité terrain sur des vols agressifs.
+"""Compare drone.estimator.StateEstimator à la vérité terrain sur des vols agressifs.
 
 uv run python -m train.check_estimator --runs 4 --seconds 30
 """
@@ -16,7 +16,7 @@ def wrap(a):
 def fly(seed, seconds, params=None):
     from fpv_sim.envs.approach_aviary import ApproachAviary
     from fpv_sim.scripts.evaluate import random_start
-    from handin.estimator import StateEstimator
+    from drone.estimator import StateEstimator
 
     rng = np.random.default_rng(seed)
     env = ApproachAviary(continuous=True, terrain="field@v1")

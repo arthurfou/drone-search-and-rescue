@@ -13,7 +13,7 @@ l'estimateur d'état a convergé. On simule ça en recalant l'estimateur sur la 
 (+ bruit de cap) au départ, puis on fait `warmup_steps` pas en tenant le tangage du départ pour que
 le Kalman cible soit initialisé. Départ rejeté (et re-tiré) si la cible n'est pas détectée à la fin.
 
-Observation : depth (2, 32, 56) et vec (VEC_DIM + 3,) = vec de handin.features + position attendue
+Observation : depth (2, 32, 56) et vec (VEC_DIM + 3,) = vec de drone.features + position attendue
 de la cible en repère drone horizontal (dz_rel, bearing, elev). Les cartes local/glob ne sont pas
 envoyées au réseau.
 
@@ -32,7 +32,7 @@ from gymnasium import spaces
 
 from fpv_sim.envs.approach_aviary import ApproachAviary
 from fpv_sim.utils.terrain import TERRAINS_DIR
-from handin.features import BOX_HALF_H, HFOV, SHAPES, TILT, VEC_DIM, Features
+from drone.features import BOX_HALF_H, HFOV, SHAPES, TILT, VEC_DIM, Features
 from train.env_wrapper import ARENA, CLEAR_M, FPVTrainEnv
 
 VFOV_HALF = np.arctan(np.tan(HFOV / 2) * 90 / 160)          # ~34,8°

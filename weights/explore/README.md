@@ -1,7 +1,7 @@
 # Poids des agents d'exploration
 
 Agents PPO « explorateur » : chercher la cible, puis s'en approcher à 10 m (`train/explore_env.py`, `ExploreReachEnv`).
-Ils ne finissent pas le vol seuls : `handin/combined_agent.py` passe la main à un agent d'approche dès la détection,
+Ils ne finissent pas le vol seuls : `drone/agents/explore_approach.py` passe la main à un agent d'approche dès la détection,
 et la reprend si la cible est perdue plus de 4 s.
 
 Chaque fichier porte le **nom de la machine** qui l'a entraîné.
@@ -84,8 +84,8 @@ uv run python -m train.eval_combined --explorer weights/explore/femur.pt \
     --terrains-file runs/combined/holdout_terrains.txt --runs 3 --seed 1
 ```
 
-`handin/agent.py` n'utilise pas ces poids. `handin/combined_agent.py` les lit via `FPV_EXPLORER`, ou dans
-`handin/explorer.pt` par défaut (et l'approche via `FPV_APPROACH` ou `handin/approach.pt`). Sans fichier explorateur,
+`drone/agents/rl_integral.py` n'utilise pas ces poids. `drone/agents/explore_approach.py` les lit via `FPV_EXPLORER`, ou dans
+`drone/explorer.pt` par défaut (et l'approche via `FPV_APPROACH` ou `drone/approach.pt`). Sans fichier explorateur,
 il fait du hover tant que la cible n'est pas vue.
 
 Ces `.pt` ne contiennent que l'acteur. Pour un `--resume`, il faut le `model_<pas>.zip`, qui est dans

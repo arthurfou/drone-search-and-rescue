@@ -1,4 +1,4 @@
-"""Headless evaluation of handin.agent.Agent on every terrain and target box, logged to MCAP."""
+"""Headless evaluation of drone.agent.Agent on every terrain and target box, logged to MCAP."""
 
 import argparse
 import base64
@@ -221,7 +221,7 @@ def run_target(job):
     """Every run on one terrain version, in its own process and PyBullet client."""
     terrain, runs, out, seed, timeout_s, depth_every = job
     from fpv_sim.envs.approach_aviary import ApproachAviary
-    from handin.agent import Agent
+    from drone.agent import Agent
     env = ApproachAviary(continuous=True, terrain=terrain)
     agent = Agent()
     records = []

@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from handin.features import BOX_HALF_H, VEC_DIM
+from drone.features import BOX_HALF_H, VEC_DIM
 from train.approach import config as cfgmod
 from train.approach.env import ApproachEnv
 

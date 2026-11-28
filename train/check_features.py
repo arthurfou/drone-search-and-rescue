@@ -1,4 +1,4 @@
-"""Vérifie handin.features : géométrie caméra, estimation de cible, cartes, temps de calcul.
+"""Vérifie drone.features : géométrie caméra, estimation de cible, cartes, temps de calcul.
 
 uv run python -m train.check_features --terrain village@v1 --out /tmp/feat
 Le pilote de test utilise la vérité terrain (position de la cible) : c'est un banc de test,
@@ -16,7 +16,7 @@ import pybullet as p
 from fpv_sim.envs.approach_aviary import ApproachAviary
 from fpv_sim.scripts.evaluate import random_start
 from fpv_sim.utils.terrain import TERRAINS_DIR
-from handin import features as F
+from drone import features as F
 
 
 def true_pose(env):

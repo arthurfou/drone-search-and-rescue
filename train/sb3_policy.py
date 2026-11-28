@@ -1,4 +1,4 @@
-"""Pont entre handin.policy_net (PyTorch pur) et stable-baselines3.
+"""Pont entre drone.policy_net (PyTorch pur) et stable-baselines3.
 
 Ce module doit rester importable sous ce nom : SB3 en garde la référence dans ses checkpoints.
 """
@@ -9,7 +9,7 @@ import torch
 from gymnasium import spaces
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
 
-from handin.policy_net import FEATURES_DIM, FPVNet
+from drone.policy_net import FEATURES_DIM, FPVNet
 
 
 class SB3Extractor(BaseFeaturesExtractor):
@@ -24,7 +24,7 @@ class SB3Extractor(BaseFeaturesExtractor):
 
 
 def export_policy(model, path):
-    """Écrit les poids de l'acteur au format attendu par handin.policy_net.load_actor."""
+    """Écrit les poids de l'acteur au format attendu par drone.policy_net.load_actor."""
     pol = model.policy
     cpu = lambda module: {k: v.detach().cpu() for k, v in module.state_dict().items()}
     state = {"extractor": cpu(pol.features_extractor.net),

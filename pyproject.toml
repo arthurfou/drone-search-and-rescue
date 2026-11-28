@@ -15,7 +15,7 @@ fpv-train = "train.cli:train"
 fpv-smoke = "train.cli:smoke"
 fpv-eval = "train.cli:evaluate"
 fpv-tb = "train.cli:tensorboard"
-fpv-check = "train.cli:check_handin"
+fpv-check = "train.cli:check_agent"
 fpv-check-env = "train.cli:check_env"
 fpv-check-estimator = "train.cli:check_estimator"
 fpv-check-features = "train.cli:check_features"
@@ -29,7 +29,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["fpv_sim*", "handin*", "train*"]
+include = ["fpv_sim*", "drone*", "train*"]
 
 [tool.setuptools.package-data]
 train = ["config.toml"]

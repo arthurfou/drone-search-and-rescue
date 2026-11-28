@@ -1,9 +1,9 @@
-"""Évalue handin.combined_agent avec le protocole officiel (run_target de fpv_sim.scripts.evaluate).
+"""Évalue drone.agents.explore_approach avec le protocole officiel (run_target de fpv_sim.scripts.evaluate).
 
     uv run python -m train.eval_combined --explorer E.pt --approach A.pt --terrains-file holdout_terrains.txt
     uv run python -m train.eval_combined ... --lost-s 4 --handoff-m 60 --runs 3 --workers 20
 
-Dans chaque worker, handin.agent est remplacé par handin.combined_agent avant d'appeler run_target :
+Dans chaque worker, drone.agent est remplacé par drone.agents.explore_approach avant d'appeler run_target :
 aucun fichier partagé n'est modifié. Sortie : flights.csv + metrics.json dans --out.
 """
 
@@ -18,8 +18,8 @@ from pathlib import Path
 
 
 def _job(job):
-    import handin.combined_agent as combined
-    sys.modules["handin.agent"] = combined            # run_target fait `from handin.agent import Agent`
+    import drone.agents.explore_approach as combined
+    sys.modules["drone.agent"] = combined            # run_target fait `from drone.agent import Agent`
     from fpv_sim.scripts.evaluate import run_target
     return run_target(job)
 

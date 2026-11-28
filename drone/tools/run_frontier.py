@@ -1,6 +1,6 @@
 """Debug run of the explorer on one flight: prints the loop state and saves a top-down map.
 
-    uv run python -m handin.run_explorer --terrain field@v1 --seed 0 --time 60
+    uv run python -m drone.tools.run_frontier --terrain field@v1 --seed 0 --time 60
 
 Uses `info` / the true state for printing only, never for the policy.
 """
@@ -14,8 +14,8 @@ from PIL import Image
 
 from fpv_sim.envs.approach_aviary import ApproachAviary
 from fpv_sim.scripts.evaluate import mission_start
-from handin.agent import Agent
-from handin.explorer import FrontierExplorer
+from drone.agent import Agent
+from drone.frontier import FrontierExplorer
 
 
 def map_rgb(voxel_map):

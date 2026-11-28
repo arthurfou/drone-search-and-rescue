@@ -27,7 +27,7 @@ def main(terrain="village@v1"):
 
     from fpv_sim.envs.approach_aviary import ApproachAviary
     from fpv_sim.utils.perception import Camera, Detector, draw_box
-    from handin.agent import Agent
+    from drone.agent import Agent
 
     env = ApproachAviary(continuous=True, terrain=terrain)
     try:

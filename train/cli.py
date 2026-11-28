@@ -7,7 +7,7 @@ les arguments passés après la commande sont transmis tels quels :
     uv run fpv-smoke [--set ...]                          train.train, essai court sur 4 envs
     uv run fpv-eval --run <dossier>                       train.eval_holdout
     uv run fpv-tb [--logdir ...]                          TensorBoard sur /tmp/fpv_runs
-    uv run fpv-check                                      handin.check_handin
+    uv run fpv-check                                      drone.check_agent
     uv run fpv-check-env / -estimator / -features         bancs de test de train/
     uv run fpv-check-explore                              train.check_explore (env d'exploration)
 """
@@ -37,8 +37,8 @@ def evaluate():
     _run("train.eval_holdout")
 
 
-def check_handin():
-    _run("handin.check_handin")
+def check_agent():
+    _run("drone.check_agent")
 
 
 def check_env():

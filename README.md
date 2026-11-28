@@ -19,7 +19,7 @@ You write the flight policy. It sees what an onboard computer would see (a camer
 
 ## What you build
 
-Implement `Agent.reset()` and `Agent.act(observation)` in [`handin/agent.py`](handin/agent.py). That file (plus any modules or weights it imports from `handin/`) is your submission.
+Implement `Agent.reset()` and `Agent.act(observation)` in [`drone/agent.py`](drone/agent.py).
 
 - `reset()` is called before each flight. `act(observation)` is called once per 33 ms step and returns four RC stick values `(roll, pitch, yaw, throttle)` in `[-1, 1]`. The agent may keep state between calls.
 - Use only the `observation` passed to `act`. Simulator internals, `info`, and the terrain files are for scoring and debugging, not policy input.
@@ -91,7 +91,7 @@ From the repository root (Python 3.12, [`uv`](https://docs.astral.sh/uv/) and a 
 git clone --recurse-submodules https://github.com/Alta-Ares/AA-Hackathon-EDTH-202611.git
 cd AA-Hackathon-EDTH-202611/search-destroy
 uv sync
-uv run python -m handin.check_handin     # checks your Agent against the API
+uv run python -m drone.check_agent     # checks your Agent against the API
 uv run --with pytest pytest -q tests
 ```
 
@@ -158,7 +158,3 @@ uv run python -m fpv_sim.scripts.rc --terrain forest@v4
 ```
 
 The default mapping is AETR on joystick axes 0–3: roll, pitch, throttle, yaw. The reader returns `(roll, pitch, yaw, throttle)`; change `axes` or `invert` in `RCInput()` in `fpv_sim/scripts/rc.py` if your radio differs. Lower the throttle to arm, then raise it past the printed hover threshold to start flying. The simulation stays paused while you arm. The window shows the 480 × 270 onboard camera and the detection box. Press **F11** for fullscreen, **R** to reset and re-arm; close the window to quit. RC flight continues through collisions, success, and time limits. The radio controls only this local simulator.
-
-## Hand-in
-
-Submit your `handin/` folder.

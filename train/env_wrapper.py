@@ -1,7 +1,7 @@
-"""Environnement d'entraînement : ApproachAviary + handin.features + curriculum + reward.
+"""Environnement d'entraînement : ApproachAviary + drone.features + curriculum + reward.
 
 Le wrapper utilise la vérité terrain (distance à la boîte, position de la cible) UNIQUEMENT pour
-placer le drone et calculer la reward. La policy ne reçoit que la sortie de handin.features.
+placer le drone et calculer la reward. La policy ne reçoit que la sortie de drone.features.
 """
 
 import json
@@ -13,7 +13,7 @@ from gymnasium import spaces
 
 from fpv_sim.envs.approach_aviary import ApproachAviary
 from fpv_sim.utils.terrain import TERRAINS_DIR
-from handin.features import Features, SHAPES
+from drone.features import Features, SHAPES
 
 ARENA = 350.
 CLEAR_M = 2.            # distance minimale du départ à tout objet (comme evaluate.random_start)

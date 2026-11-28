@@ -16,7 +16,7 @@ du drone et tournées selon son cap à chaque step.
 
 import numpy as np
 
-from handin.estimator import StateEstimator
+from drone.estimator import StateEstimator
 
 # ---------------------------------------------------------------- caméra (copie de fpv_sim Camera)
 HFOV = np.radians(102.)

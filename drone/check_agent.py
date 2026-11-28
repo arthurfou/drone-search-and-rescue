@@ -3,7 +3,7 @@
 import numpy as np
 
 from fpv_sim.envs.approach_aviary import ApproachAviary
-from handin.agent import Agent
+from drone.agent import Agent
 
 
 env = ApproachAviary()
@@ -18,6 +18,6 @@ try:
         obs, _, terminated, truncated, info = env.step(action)
         if terminated or truncated:
             break
-    print("Hand-in API OK; final info:", info)
+    print("Agent API OK; final info:", info)
 finally:
     env.close()

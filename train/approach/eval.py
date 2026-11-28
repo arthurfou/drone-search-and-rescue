@@ -22,7 +22,7 @@ CONFIG = str(Path(__file__).with_name("config_l1.toml"))
 
 def _worker(job):
     import torch
-    from handin.approach_net import load_approach_actor
+    from drone.approach_net import load_approach_actor
     from train.approach import config as cfgmod
     from train.approach.env import ApproachEnv
 
